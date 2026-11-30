@@ -10,12 +10,15 @@ export, drop in blocks for message boxes, ShellExecute calls, registry writes,
 file operations, loops and conditions — then build a genuine C++17 DLL with the
 bundled MinGW-w64 toolchain. No cloud, no account, no telemetry.
 
-> **Version 1.1.0** · Windows 10/11 x64 · Python 3.10+ · MIT licensed
+> **Version 1.2.0** · Windows 10/11 x64 · Python 3.10+ · MIT licensed
 
 ---
 
 ## Highlights
 
+- **Standalone Executable & Installer** — released as `DLLForge-1.2.0-setup.exe` for instant deployment without Python.
+- **Theme Customization** — switch between Crimson, Minimal (light), and Minimal Black themes from the new Settings modal.
+- **Accessibility** — toggle reduced motion in settings to disable transitions and animated pulses.
 - **30 visual blocks** across Execution, Windows, Files & Web, Registry, Flow
   and Advanced categories.
 - **Real native output** — generates C++17 and compiles a Windows x64 DLL with
@@ -31,6 +34,7 @@ bundled MinGW-w64 toolchain. No cloud, no account, no telemetry.
 - **Bundled compiler installer** — one click downloads and extracts
   [w64devkit](https://github.com/skeeto/w64devkit); no admin rights or PATH
   changes.
+- **Settings modal** — configure appearance (themes) and accessibility (motion).
 - **Offline-first UI** — fonts and assets ship with the app; nothing phones home.
 
 ---
