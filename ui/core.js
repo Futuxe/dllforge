@@ -24,6 +24,59 @@ const F = {
 const DRAFT_KEY = 'acwa.dllforge.draft.v1';
 let draftTimer = null;
 
+/* ----------------------------------------------------------------- settings */
+
+const SETTINGS_KEY = 'dllforge.settings.v1';
+const DEFAULT_SETTINGS = { theme: 'crimson', reduceMotion: false };
+
+function readSettings() {
+  let saved = {};
+  try {
+    saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {};
+  } catch (err) {
+    saved = {};
+  }
+  return {
+    theme: saved.theme === 'minimal' || saved.theme === 'minimal-black' ? saved.theme : 'crimson',
+    reduceMotion: !!saved.reduceMotion,
+  };
+}
+
+let SETTINGS = readSettings();
+
+function applySettings() {
+  const root = document.documentElement;
+  if (SETTINGS.theme === 'minimal' || SETTINGS.theme === 'minimal-black') {
+    root.dataset.theme = SETTINGS.theme;
+  } else {
+    delete root.dataset.theme;
+  }
+  if (SETTINGS.reduceMotion) {
+    root.dataset.motion = 'reduced';
+  } else {
+    delete root.dataset.motion;
+  }
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  if (meta) meta.setAttribute('content', SETTINGS.theme === 'minimal' ? 'light' : 'dark');
+}
+
+function settingValue(key) {
+  return SETTINGS[key];
+}
+
+function updateSetting(key, value) {
+  if (!Object.prototype.hasOwnProperty.call(DEFAULT_SETTINGS, key)) return;
+  SETTINGS = Object.assign({}, SETTINGS, { [key]: value });
+  try {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(SETTINGS));
+  } catch (err) {
+    /* storage can be disabled; the theme still applies for this session */
+  }
+  applySettings();
+}
+
+applySettings();
+
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -917,6 +970,9 @@ function handleAction(action, button) {
       break;
     case 'docs':
       openDocsModal();
+      break;
+    case 'settings':
+      openSettingsModal();
       break;
     case 'compiler':
       openCompilerModal();

@@ -446,6 +446,85 @@ function openCompilerModal() {
   renderCompilerModalCard();
 }
 
+/* ----------------------------------------------------------------- settings */
+
+function themeCardHtml(value, name, desc, badge, active) {
+  const pressed = value === active ? 'true' : 'false';
+  return '<button type="button" class="theme-card' + (value === active ? ' active' : '') + '"' +
+      ' data-theme-choice="' + value + '" aria-pressed="' + pressed + '">' +
+    '<span class="theme-preview tp-' + value + '" aria-hidden="true">' +
+      '<i class="tp-side"></i><i class="tp-top"></i><i class="tp-card"></i><i class="tp-accent"></i>' +
+    '</span>' +
+    '<span class="theme-card-copy">' +
+      '<span class="theme-card-name">' + esc(name) +
+        (badge ? '<em class="theme-badge">' + esc(badge) + '</em>' : '') +
+        icon('check', 'theme-check') +
+      '</span>' +
+      '<span class="theme-card-desc">' + esc(desc) + '</span>' +
+    '</span>' +
+  '</button>';
+}
+
+function syncThemeCards() {
+  const current = settingValue('theme');
+  $$('[data-theme-choice]').forEach(card => {
+    const active = card.dataset.themeChoice === current;
+    card.classList.toggle('active', active);
+    card.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
+function openSettingsModal() {
+  const theme = settingValue('theme');
+  const reduce = settingValue('reduceMotion');
+  const version = (F.meta && F.meta.version) || '1.2.0';
+  const found = typeof compilerFound === 'function' && compilerFound();
+
+  const body =
+    '<div class="settings-body">' +
+      '<section class="settings-section">' +
+        '<div class="settings-head"><h3>Appearance</h3><span class="panel-kicker">THEME</span></div>' +
+        '<p class="settings-hint">Choose how the forge looks. The selection is saved in this browser profile.</p>' +
+        '<div class="theme-grid" role="group" aria-label="Theme">' +
+          themeCardHtml('crimson', 'Crimson', 'Signature black canvas with a red pulse.', 'Default', theme) +
+          themeCardHtml('minimal', 'Minimal', 'Quiet light surfaces, thin borders, no glow.', '', theme) +
+          themeCardHtml('minimal-black', 'Minimal Black', 'Monochrome dark with crisp white accents.', 'New', theme) +
+        '</div>' +
+      '</section>' +
+      '<section class="settings-section">' +
+        '<div class="settings-head"><h3>Motion</h3><span class="panel-kicker">ACCESSIBILITY</span></div>' +
+        '<label class="setting-row">' +
+          '<span class="setting-copy"><strong>Reduce motion</strong>' +
+            '<span>Disable transitions, pulses and animated glows.</span></span>' +
+          '<input type="checkbox" class="switch" data-setting-toggle="reduceMotion"' +
+            (reduce ? ' checked' : '') + ' aria-label="Reduce motion">' +
+        '</label>' +
+      '</section>' +
+      '<section class="settings-section">' +
+        '<div class="settings-head"><h3>About</h3><span class="panel-kicker">BUILD</span></div>' +
+        '<div class="about-grid">' +
+          '<div><span>Version</span><strong>v' + esc(version) + '</strong></div>' +
+          '<div><span>Toolchain</span><strong>' + (found ? 'MinGW-w64 ready' : 'Not installed') + '</strong></div>' +
+          '<div><span>Repository</span><strong><a href="https://github.com/Futuxe/dllforge" ' +
+            'target="_blank" rel="noreferrer">Futuxe/dllforge</a></strong></div>' +
+          '<div><span>License</span><strong>MIT</strong></div>' +
+        '</div>' +
+      '</section>' +
+    '</div>';
+
+  openModal({
+    wide: true,
+    kicker: 'PREFERENCES',
+    title: 'Settings',
+    sub: 'Themes, motion and build details for this workstation.',
+    body,
+    foot: '<span class="note">Stored locally. No account, no sync.</span>' +
+      '<button class="btn btn-ghost btn-sm" data-setting-reset>Reset</button>' +
+      '<button class="btn btn-primary btn-sm" data-modal-close>Done</button>',
+  });
+  syncThemeCards();
+}
+
 /* ----------------------------------------------------------------- events */
 
 function bindModals() {
@@ -456,6 +535,20 @@ function bindModals() {
     if (event.target.closest('[data-modal-close]')) {
       event.preventDefault();
       closeModal();
+      return;
+    }
+    const themeChoice = event.target.closest('[data-theme-choice]');
+    if (themeChoice) {
+      event.preventDefault();
+      updateSetting('theme', themeChoice.dataset.themeChoice);
+      syncThemeCards();
+      return;
+    }
+    if (event.target.closest('[data-setting-reset]')) {
+      event.preventDefault();
+      updateSetting('theme', DEFAULT_SETTINGS.theme);
+      updateSetting('reduceMotion', DEFAULT_SETTINGS.reduceMotion);
+      openSettingsModal();
       return;
     }
     const confirmYes = event.target.closest('[data-confirm-yes]');
@@ -509,6 +602,12 @@ function bindModals() {
         toast('Blank canvas ready. Add an export and drag in blocks.', 'info');
       })();
     }
+  });
+
+  document.addEventListener('change', event => {
+    const toggle = event.target.closest('[data-setting-toggle]');
+    if (!toggle) return;
+    updateSetting(toggle.dataset.settingToggle, !!toggle.checked);
   });
 }
 

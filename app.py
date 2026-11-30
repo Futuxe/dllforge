@@ -24,7 +24,7 @@ from forge_codegen import GenError, Generator, def_source, header_source
 from forge_meta import BLOCK_MAP, BLOCKS, CATEGORIES, EXAMPLES
 
 APP_NAME = "ACWA // DLL FORGE"
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 WATCHDOG_SECONDS = 300
 ROOT = Path(__file__).resolve().parent
 UI_DIR = ROOT / "ui"
