@@ -283,4 +283,4 @@ administrator can do anything that administrator can do.
 
 ## License
 
-MIT © 2026 futuxe. See [LICENSE](LICENSE).
+MIT © 2026 futuxe / rjewi. See [LICENSE](LICENSE).
