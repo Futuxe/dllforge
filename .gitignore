@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime state
+logs/
+build/
+dist/
+projects/
+.forge-profile/
+forge-port.txt
+.data/
+
+# Downloaded / generated toolchain assets
+tools/downloads/
+tools/w64devkit/
+*.7z
+*.7z.exe
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local env
+.env
+.venv/
+venv/

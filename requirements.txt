@@ -1,0 +1,5 @@
+# ACWA // DLL FORGE — no third-party runtime dependencies.
+#
+# The backend uses only the Python standard library. The UI is plain
+# HTML/CSS/JS and ships its fonts locally. The C++ compiler (w64devkit) is
+# installed on demand by the app, not through pip.

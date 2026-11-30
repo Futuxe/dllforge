@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ACWA // DLL FORGE</title>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="panels.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></g></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/></g></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></g></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></g></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol>
+    <symbol id="i-dup" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></g></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 14-5-5 5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></g></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></g></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17.5v.1"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></g></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></g></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5"/></g></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></g></symbol>
+  </svg>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" title="ACWA // DLL FORGE">
+        <span class="brand-mark">ACWA</span>
+        <span class="brand-slash">//</span>
+        <span class="brand-name">DLL FORGE</span>
+        <span class="brand-ver" id="appVersion">v1.1</span>
+      </div>
+
+      <nav class="top-tabs" aria-label="Views">
+        <button class="top-tab active" data-view="blocks">Blocks</button>
+        <button class="top-tab" data-view="source">Source</button>
+      </nav>
+
+      <div class="top-actions">
+        <button class="compiler-chip" id="compilerChip" data-action="compiler" title="Toolchain status">
+          <span class="status-dot" id="compilerDot"></span>
+          <span id="compilerLabel">Checking toolchain…</span>
+        </button>
+        <span class="divider"></span>
+        <button class="icon-btn" data-action="examples" title="Example projects" aria-label="Examples">
+          <svg><use href="#i-grid"></use></svg>
+        </button>
+        <button class="icon-btn" data-action="projects" title="Saved projects (Ctrl+O)" aria-label="Projects">
+          <svg><use href="#i-folder"></use></svg>
+        </button>
+        <button class="icon-btn" data-action="docs" title="Documentation" aria-label="Documentation">
+          <svg><use href="#i-book"></use></svg>
+        </button>
+        <button class="btn btn-ghost" data-action="save" title="Save project (Ctrl+S)">
+          <svg><use href="#i-save"></use></svg>
+          <span>Save</span>
+        </button>
+        <button class="btn btn-primary" id="buildBtn" data-action="build" title="Build DLL (Ctrl+B)">
+          <svg id="buildIcon"><use href="#i-play"></use></svg>
+          <span id="buildLabel">Build DLL</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout" id="layout">
+      <aside class="palette">
+        <div class="panel-title">
+          <span>Block palette</span>
+          <span class="panel-kicker" id="paletteCount">—</span>
+        </div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+          <input id="paletteSearch" type="search" placeholder="Search blocks…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="palette-scroll" id="paletteScroll">
+          <div class="palette-skeleton">Loading catalogue…</div>
+        </div>
+        <div class="palette-footer">
+          <span class="mini-dot"></span>
+          <span>Drag onto the canvas, or click to append</span>
+        </div>
+      </aside>
+
+      <section class="workspace-wrap">
+        <div class="workspace-toolbar">
+          <div class="ws-heading">
+            <div class="ws-title"><span>Canvas</span><span id="projectNameLabel">—</span></div>
+            <div class="ws-sub" id="wsSub">—</div>
+          </div>
+          <div class="ws-actions">
+            <button class="tool-btn icon-only" id="undoBtn" data-action="undo" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>
+              <svg><use href="#i-undo"></use></svg>
+            </button>
+            <button class="tool-btn icon-only" id="redoBtn" data-action="redo" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>
+              <svg><use href="#i-redo"></use></svg>
+            </button>
+            <button class="tool-btn" data-action="validate" title="Check the project for generator errors">
+              <svg><use href="#i-check"></use></svg>
+              <span>Check</span>
+            </button>
+            <button class="tool-btn" data-action="add-function" title="Add another exported function">
+              <svg><use href="#i-plus"></use></svg>
+              <span>Export</span>
+            </button>
+            <button class="tool-btn" data-action="add-startup" id="startupBtn" title="Add blocks that run inside DllMain">
+              <svg><use href="#i-spark"></use></svg>
+              <span>Startup</span>
+            </button>
+            <button class="tool-btn accent" data-action="source" title="Preview the generated C++">
+              <svg><use href="#i-code"></use></svg>
+              <span>Preview C++</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="workspace" id="workspace">
+          <div class="workspace-grid" id="workspaceGrid"></div>
+        </div>
+
+        <div class="source-view" id="sourceView" hidden>
+          <div class="source-toolbar">
+            <button class="tool-btn" data-action="source-refresh" title="Regenerate the source">
+              <svg><use href="#i-refresh"></use></svg>
+              <span>Regenerate</span>
+            </button>
+            <button class="tool-btn" data-action="source-copy" title="Copy the C++ source">
+              <svg><use href="#i-copy"></use></svg>
+              <span>Copy</span>
+            </button>
+            <button class="tool-btn" data-action="source-download" title="Download the .cpp file">
+              <svg><use href="#i-download"></use></svg>
+              <span>Download .cpp</span>
+            </button>
+            <span class="spacer"></span>
+            <span class="panel-kicker" id="sourceStats">—</span>
+          </div>
+          <div id="sourceContent">
+            <div class="loading-line"><span class="spinner"></span> Generating C++ from the block canvas…</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="inspector">
+        <div class="inspector-tabs" role="tablist">
+          <button class="itab active" data-itab="project" role="tab">Project</button>
+          <button class="itab" data-itab="exports" role="tab">Exports <span class="count-badge" id="exportCount">0</span></button>
+          <button class="itab" data-itab="build" role="tab">Build</button>
+        </div>
+
+        <div class="inspector-scroll">
+          <div class="ipanel" data-ipanel="project">
+            <div class="ipanel-head"><span>Project</span><span class="panel-kicker">META</span></div>
+            <label class="ifield">
+              <span>Name</span>
+              <input id="fieldName" data-project-field="name" placeholder="My DLL" spellcheck="false" autocomplete="off">
+            </label>
+            <label class="ifield">
+              <span>DLL file name</span>
+              <div class="input-suffix">
+                <input id="fieldDllName" data-project-field="dllName" placeholder="my_library" spellcheck="false" autocomplete="off">
+                <span>.dll</span>
+              </div>
+            </label>
+            <label class="ifield">
+              <span>Description <em>goes into the source header</em></span>
+              <textarea id="fieldDescription" data-project-field="description" rows="2" placeholder="What does this library do?"></textarea>
+            </label>
+            <label class="ifield">
+              <span>Output folder <em>optional</em></span>
+              <input id="fieldOutputDir" data-project-field="outputDir" placeholder="build\my_library" spellcheck="false" autocomplete="off">
+            </label>
+            <div class="path-line">Empty output uses <code>build\&lt;dll-name&gt;</code>. Environment variables such as <code>%USERPROFILE%</code> are expanded.</div>
+            <label class="ifield">
+              <span>Compiler path <em>optional</em></span>
+              <input id="fieldCompilerPath" data-project-field="compilerPath" placeholder="auto-detect bundled MinGW-w64" spellcheck="false" autocomplete="off">
+            </label>
+            <label class="ifield">
+              <span>Extra compiler flags</span>
+              <input id="fieldExtraFlags" data-project-field="extraFlags" placeholder="-DNDEBUG" spellcheck="false" autocomplete="off">
+            </label>
+
+            <div class="compiler-card">
+              <div class="compiler-row">
+                <span class="status-dot" id="inspectorCompilerDot"></span>
+                <div class="compiler-meta">
+                  <strong id="compilerName">Checking…</strong>
+                  <span id="compilerVersion">—</span>
+                </div>
+                <button class="mini-btn" data-action="recheck-compiler" title="Detect the compiler again">
+                  <svg><use href="#i-refresh"></use></svg>
+                </button>
+              </div>
+              <div class="compiler-path" id="compilerPath">—</div>
+              <div id="installWrap" hidden>
+                <button class="mini-btn btn-install" id="installBtn" data-action="install-compiler">Install bundled MinGW-w64</button>
+                <div class="install-progress" id="installProgress" hidden>
+                  <div class="bar"><i id="installBar"></i></div>
+                  <span id="installMessage">—</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="tool-btn accent" data-action="save" style="width:100%;margin-top:11px;height:32px;justify-content:center">
+              <svg><use href="#i-save"></use></svg>
+              <span>Save project</span>
+            </button>
+            <div class="btn-row">
+              <button class="text-btn" data-action="export-project">Export JSON</button>
+              <button class="text-btn" data-action="import-project">Import JSON</button>
+            </div>
+          </div>
+
+          <div class="ipanel" data-ipanel="exports" hidden>
+            <div class="ipanel-head"><span>Exports</span><span class="count-badge" id="exportCount2">0</span></div>
+            <div class="exports-list" id="exportsList"></div>
+            <label class="check-row" style="margin-top:12px">
+              <input type="checkbox" id="startupToggle" data-startup-toggle>
+              <span>Run startup blocks inside DllMain</span>
+            </label>
+            <div class="path-line">Exports use <code>extern "C" __declspec(dllexport)</code>. Keep names stable so host apps do not break.</div>
+            <button class="tool-btn accent" data-action="add-function" style="width:100%;margin-top:11px;height:31px;justify-content:center">
+              <svg><use href="#i-plus"></use></svg>
+              <span>Add export</span>
+            </button>
+          </div>
+
+          <div class="ipanel" data-ipanel="build" hidden>
+            <div class="ipanel-head"><span>Build</span><span class="panel-kicker">G++</span></div>
+            <div class="target-badges">
+              <span>x64</span><span>C++17</span><span>native DLL</span><span id="buildTargetName">—</span>
+            </div>
+            <button class="btn btn-primary build-wide" id="inspectorBuildBtn" data-action="build">
+              <svg><use href="#i-play"></use></svg>
+              <span>Build DLL</span>
+            </button>
+            <button class="tool-btn" data-action="validate" style="width:100%;margin-top:7px;height:30px;justify-content:center">
+              <svg><use href="#i-check"></use></svg>
+              <span>Check project</span>
+            </button>
+            <label class="check-row">
+              <input type="checkbox" id="openAfterBuild" data-project-field="openAfterBuild">
+              <span>Open the output folder after a build</span>
+            </label>
+            <div class="build-meta" id="buildMeta">No build yet. Generated source is written to <code>build\</code>.</div>
+            <div class="artifact-card" id="artifactCard" hidden>
+              <div class="artifact-title">Artifact ready</div>
+              <span class="artifact-path" id="artifactPath"></span>
+            </div>
+            <div class="artifact-card" id="headerCard" hidden>
+              <div class="artifact-title">Host header ready</div>
+              <span class="artifact-path" id="headerPath"></span>
+            </div>
+            <div class="check-result" id="checkResult" hidden></div>
+            <pre class="terminal" id="buildLog">$ Waiting for the first build…</pre>
+            <div class="btn-row">
+              <button class="text-btn" data-action="open-output">Open folder</button>
+              <button class="text-btn" data-action="copy-dll">Copy DLL path</button>
+              <button class="text-btn" data-action="copy-header">Copy header path</button>
+              <button class="text-btn" data-action="source">Preview source</button>
+            </div>
+          </div>
+
+          <div class="sidebar-foot">ACWA // DLL FORGE — local · offline · unsigned builds</div>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="status-pill"><span class="status-dot" id="appStatusDot"></span><span class="status-text" id="appStatus">Starting…</span></span>
+        <span class="status-sep"></span>
+        <span id="blockStat">0 blocks</span>
+        <span class="status-sep"></span>
+        <span id="exportStat">0 exports</span>
+        <span class="status-sep"></span>
+        <span id="saveState">Saved</span>
+      </div>
+      <div class="status-right">
+        <span class="mono" id="dllStat">my_library.dll</span>
+        <span class="status-sep"></span>
+        <span id="compilerStat">toolchain —</span>
+        <span class="status-sep"></span>
+        <span>ACWA // DLL FORGE <span id="footerVersion">v1.1</span></span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <div class="modal-root" id="modalRoot" hidden>
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div class="modal-heading">
+          <div class="modal-kicker" id="modalKicker">ACWA // DLL FORGE</div>
+          <h2 class="modal-title" id="modalTitle">Dialog</h2>
+          <p class="modal-sub" id="modalSub"></p>
+        </div>
+        <button class="modal-close" data-modal-close aria-label="Close dialog">
+          <svg><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <script src="core.js"></script>
+  <script src="editor.js"></script>
+  <script src="source.js"></script>
+  <script src="modals.js"></script>
+</body>
+</html>
