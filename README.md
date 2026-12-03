@@ -43,7 +43,7 @@ bundled MinGW-w64 toolchain. No cloud, no account, no telemetry.
 
 ### Install and run via executable
 
-1. Download **`DLLForge-1.2.0.exe`** from the [Releases](https://github.com/Futuxe/dllforge/releases) page.
+1. Download **`DLLForge-1.2.0-setup.exe`** from the [Releases](https://github.com/Futuxe/dllforge/releases) page.
 2. Place the executable anywhere on your system (e.g. `C:\Tools\DLLForge.exe`).
 3. Run the executable. It starts the local server and opens the desktop workspace in a dedicated native window automatically.
 
